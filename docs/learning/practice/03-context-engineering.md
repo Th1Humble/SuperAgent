@@ -79,7 +79,7 @@ const builder = new PromptBuilder()
 
 - **截断超长历史结果**（`truncateToolResults`）：注意它和第 02 章 `ToolRegistry` 截断分工不同——Registry 管的是“工具刚跑完那一刻”，Defense 管的是“历史数组里已经攒了一堆老工具结果，再收紧一次”；
 - **TTL Prune（按过期时间修剪）**：根据 `timestamps` 记录的消息时间，把太久以前的旧输出先软修剪、再硬清除；
-- **`TokenTracker`**：拿 API 返回的真实 Token 作为基线，再用字符数变化推算增量，比每次全量遍历更准。
+- `TokenTracker`（精准基线追踪）：拿 API 返回的真实 Token 作为基线，再用字符数变化推算增量，比每次全量遍历更准。
 
 目前这些被打包在 `applyDefense()` 里，终端里手动输入 `defend`（或 `执行防线`）就能触发一次，查看前后对比。
 

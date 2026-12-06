@@ -60,8 +60,8 @@
 
 `src/agents/spawn.ts` 的解法是 **分治 + 上下文隔离**：
 1. 主 Agent 调用 `spawn_agent` 工具，把 3 个子任务同时派发出去（`spawnParallel` 用 `Promise.all` 并行跑，受 `maxConcurrent` 默认 3 限制）；
-2. **每个子 Agent 都有全新的空白 `messages = [{ role: 'user', content: task }]`**，不带主对话的历史包袱；
-3. 子 Agent 在工具集里**主动排除了 `spawn_agent`**（`EXCLUDED_TOOLS`），防止子 Agent 无限套娃继续往下派孙子 Agent（所以虽然 `SubAgentRegistry` 定义了 `maxSpawnDepth`，目前实际只有 1 层）；
+2. **每个子 Agent 都有全新的空白消息数组**（`messages = [{ role: 'user', content: task }]`），不带主对话的历史包袱；
+3. 子 Agent 在工具集里**主动排除了** `spawn_agent`（`EXCLUDED_TOOLS`），防止子 Agent 无限套娃继续往下派孙子 Agent（所以虽然 `SubAgentRegistry` 定义了 `maxSpawnDepth`，目前实际只有 1 层）；
 4. 跑完后只把子 Agent 最后一条文本总结带回给主 Agent，中间读了十几个文件的过程全留在子 Agent 自己的局部变量里直接销毁。
 
 > **对照源码的 2 个重要细节**：

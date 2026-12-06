@@ -15,9 +15,9 @@
 
 ## 推荐学习节奏
 
-1. **先花 30～40 分钟刷一遍[理论篇](./theory/README.md)**：先把无状态、KV Cache / Prompt Cache、Just-In-Time Context、上下文隔离这些底层心法装进脑子；
-2. **切到[实践篇](./practice/README.md)边跑边拆源码**：用 Mock 模式零成本跑通 `pnpm start`，对照着 `00`～`07` 章翻开对应的 `.ts` 文件（单文件大多一两百行，读起来无压力）；
-3. **亲手做完[18 组动手实验](./practice/08-hands-on-labs.md)**：从看懂 Trace 日志，一路做到亲手加工具、写插件、接通 `--continue` 历史恢复；
+1. **先花 30～40 分钟刷一遍** [**理论篇**](./theory/README.md)：先把无状态、KV Cache / Prompt Cache、Just-In-Time Context、上下文隔离这些底层心法装进脑子；
+2. **切到** [**实践篇**](./practice/README.md) **边跑边拆源码**：用 Mock 模式零成本跑通 `pnpm start`，对照着 `00`～`07` 章翻开对应的 `.ts` 文件（单文件大多一两百行，读起来无压力）；
+3. **亲手做完** [**18 组动手实验**](./practice/08-hands-on-labs.md)：从看懂 Trace 日志，一路做到亲手加工具、写插件、接通 `--continue` 历史恢复；
 4. **合上文档答章末自检题**：每章末尾都配了折叠参考思路，能用自己的话说清楚，才算真正吃透。
 
 ## 本地预览手册

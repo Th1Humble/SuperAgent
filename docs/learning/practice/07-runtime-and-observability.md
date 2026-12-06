@@ -11,7 +11,7 @@
 2. `loadConfig()` 读取 `super-agent.config.json`（没有就用 Zod 默认配置），并把字符串里的 `${UPPER_CASE}` 替换成对应环境变量。
 
 > **最容易踩坑的环境变量逻辑（`src/config/loader.ts`）**：
-> - 如果你在配置里写了 `"apiKey": "${DASHSCOPE_API_KEY}"`，**而 `.env` 里根本没有这一行**（值为 `undefined`），`substituteEnvVars` 会打印一条警告并**保留原字符串 `"${DASHSCOPE_API_KEY}"`**。因为字符串非空，程序反而会误以为“有 Key”，去请求 DashScope 然后报认证错误；
+> - 如果你在配置里写了 `"apiKey": "${DASHSCOPE_API_KEY}"`，**而 `.env` 里根本没有这一行**（值为 `undefined`），`substituteEnvVars` 会打印一条警告并**保留原字符串** `"${DASHSCOPE_API_KEY}"`。因为字符串非空，程序反而会误以为“有 Key”，去请求 DashScope 然后报认证错误；
 > - 只有当 `.env` 里显式写了 `DASHSCOPE_API_KEY=`（值为空字符串 `""`）时，替换结果才是 `""`，程序才会安心进入 Mock 模式。
 
 ### Schema 里的字段 ≠ 运行时已经生效
@@ -22,7 +22,7 @@
 - `config.agents.maxSpawnDepth` / `maxConcurrent`
 - `config.session.id`（注意第 237 行创建 `SessionStore('default')` 时连这里都没传进去，只有 Trace 用了 `config.session.id`）
 
-其余像 `plugins[].enabled`、`channels.feishu.*`（实际直接读 `process.env.FEISHU_*`）、`security.defaultRole`、`rag.docsDir`、`usage.trackingFile`、`agents.defaultTimeout` 目前都属于**“Schema 占了位、主程序还没接线”**的状态。看源码时想确认某个配置生效没有，直接全局搜 `config.<字段>` 最靠谱。
+其余像 `plugins[].enabled`、`channels.feishu.*`（实际直接读 `process.env.FEISHU_*`）、`security.defaultRole`、`rag.docsDir`、`usage.trackingFile`、`agents.defaultTimeout` 目前都属于“**Schema 占了位、主程序还没接线**”的状态。看源码时想确认某个配置生效没有，直接全局搜 `config.<字段>` 最靠谱。
 
 ## 7.2 终端命令分发器：责任链模式
 

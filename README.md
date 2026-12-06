@@ -2,9 +2,9 @@
 
 一个用 TypeScript 写的 **从 0 到 1 学习 AI Agent** 的教学仓库。不依赖黑盒框架，用不到 7,000 行源码完整拆解一个本地 Agent Runtime 是怎么从“调用模型”一步步长成完整系统的。
 
-配合仓库自带的源码学习手册，你可以边跑代码边吃透每一层设计：
-- 在线阅读：[SuperAgent 源码学习手册](https://th1humble.github.io/SuperAgent/learning/)
-- 仓库内阅读：[docs/learning/README.md](docs/learning/README.md)
+仓库自带 **理论 + 实践** 双轨学习手册，可以按需直达：
+- **在线阅读**：[手册首页](https://th1humble.github.io/SuperAgent/learning/) · [理论篇（底层原理）](https://th1humble.github.io/SuperAgent/learning/#/theory/) · [实践篇（源码拆解与 18 组实验）](https://th1humble.github.io/SuperAgent/learning/#/practice/)
+- **仓库内阅读**：[总入口](docs/learning/README.md) · [理论篇](docs/learning/theory/README.md) · [实践篇](docs/learning/practice/README.md)
 
 ![SuperAgent 整体运行架构](docs/learning/assets/00-architecture.svg)
 
@@ -58,7 +58,7 @@ pnpm run init
 
 对话层底层使用 `@ai-sdk/openai`，只要你的模型提供 **OpenAI 兼容接口**（如 DeepSeek、OpenAI、Ollama、OpenRouter 等）都可以直接接入：
 
-1. 仓库默认没有 `super-agent.config.json`（已被 `.gitignore` 忽略）。可以先运行 `pnpm run init` 生成后修改 `model` 字段，或者**直接在项目根目录新建 `super-agent.config.json`**，只写下面这 4 个字段即可（其余配置会自动用默认值）：
+1. 仓库默认没有 `super-agent.config.json`（已被 `.gitignore` 忽略）。可以先运行 `pnpm run init` 生成后修改 `model` 字段，或者**直接在项目根目录新建** `super-agent.config.json`，只写下面这 4 个字段即可（其余配置会自动用默认值）：
    ```json
    {
      "model": {

@@ -35,7 +35,7 @@
 1. **`HookPipeline.runPre()` 丢弃了修改后的参数**：`src/security/hooks.ts` 返回 `{ action: 'allow' }` 时没带上 `modifiedInput: currentInput`，导致 Pre Hook 改参数不生效；
 2. **`Sub-Agent` 步数常量和实际不一致**：`src/agents/spawn.ts` 声明了 `SUB_AGENT_MAX_STEPS = 10` 却没用，下面写死了 `maxSteps = 30`；
 3. **`guest` 角色执行 `ingest` 会崩溃**：`src/commands/rag.ts` 用 `!` 强行取 `rag_ingest` 工具，降权到 `guest` 后运行 `ingest` 会空指针报错；
-4. **`pnpm run init` 会整份覆盖 `.env`**：`src/config/init.ts` 在用户直接输入 Key 时用 `writeFileSync` 重写 `.env`，会清掉 `example.env` 里原本的注释和其它变量；
+4. **`pnpm run init` 会整份覆盖 `.env` 文件**：`src/config/init.ts` 在用户直接输入 Key 时用 `writeFileSync` 重写 `.env`，会清掉 `example.env` 里原本的注释和其它变量；
 5. **`/context` 统计展示小误差**：`src/commands/context.ts` 把 `skillsChars` 写死为 `0`，模型显示只判断 `process.env.DASHSCOPE_API_KEY`。
 
 ## 9.3 如果你想继续把这个项目改造成更完整的系统

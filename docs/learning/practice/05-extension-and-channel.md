@@ -71,14 +71,14 @@ SuperAgent (Node 进程)  ◀── JSON-RPC / stdio ──▶  独立的 MCP Se
 项目的做法是抽了一层适配器 `src/channels/gateway.ts`：
 - 每个通道只要实现 `ChannelDefinition`（`start`、`stop`、`send`、`onMessage`），把各平台五花八门的事件体统一转换成标准 `IncomingMessage`（`channelId`、`senderId`、`senderName`、`text`）；
 - `ChannelGateway` 内部用 `<channelName>:<senderId>` 当 key 维护一张 `sessions` 内存表；
-- 收到消息后，直接取该发送者的历史消息数组、拼一份最新 System Prompt，然后**原封不动调用同一个 `agentLoop()`**，最后把模型最后一条文本回复通过 `channel.send()` 发回去。
+- 收到消息后，直接取该发送者的历史消息数组、拼一份最新 System Prompt，然后**原封不动调用同一个** `agentLoop()`，最后把模型最后一条文本回复通过 `channel.send()` 发回去。
 
 ### 飞书与本地 Dashboard（`src/channels/feishu.ts`）
 `src/channels/feishu.ts` 一边用 Hono 起了本地 `3000` 端口的 Dashboard 测试页，一边判断环境变量：只要 `FEISHU_APP_ID` 和 `FEISHU_APP_SECRET` 齐了才连飞书 WebSocket 长连接，缺一个就静默退化成纯 Dashboard（不会报错卡死）。
 
 **实际开发时一定要清楚 Channel 的当前边界**：
 1. **无鉴权风险**：Dashboard 网页接口没有任何登录校验，但背后连着能跑 `bash` 和写文件的 `agentLoop`，不要映射到公网；
-2. **状态隔离与缺失**：`ChannelGateway` 的对话只放在内存 `Map` 里，**没有写进 `.sessions/`，也没有经过 `LocalTraceRecorder` 和 `UsageTracker`**；同一用户如果连着点两次发送，同一会话也没做并发排队锁。
+2. **状态隔离与缺失**：`ChannelGateway` 的对话只放在内存 `Map` 里，**没有写进 `.sessions/`，也没有经过 `LocalTraceRecorder` 和 `UsageTracker` 记录**；同一用户如果连着点两次发送，同一会话也没做并发排队锁。
 
 ## 5.5 动手试一试（Mock 模式即可）
 
