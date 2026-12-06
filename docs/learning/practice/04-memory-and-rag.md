@@ -1,5 +1,7 @@
 # 04. 记忆与 RAG：两种完全不同的“知道”
 
+> 配套理论：关于“语义相似 ≠ 任务相关”、文件派 vs 数据库派记忆以及 5 种记忆失效模式，请先看 [理论 03 · 知识检索、记忆与 Multi-Agent](../theory/03-knowledge-memory-multi-agent.md)。
+
 初学者写 Agent 最容易混淆的一对概念就是 RAG 和 Memory：看着都是“帮模型查它原本不知道的东西”，为什么还要拆成两套完全不同的模块？
 
 ## 4.1 先把这两个概念彻底分清
@@ -19,7 +21,7 @@
 
 整个过程分“入库”和“查询”两步（对应 `src/rag/` 下 4 个文件，点击图片可放大）：
 
-![RAG 混合检索完整流水线](./assets/04-rag-pipeline.svg)
+![RAG 混合检索完整流水线](../assets/04-rag-pipeline.svg)
 
 ### 1. 文档切片（`src/rag/chunker.ts`）
 整篇文档直接算一个向量，信息全糊在一起根本搜不准。`chunkDocument()` 会尽量顺着 Markdown 标题和段落边界，把文章切成每块大约 256 Token（按 1 Token ≈ 4 字符粗算）的 `Chunk`。

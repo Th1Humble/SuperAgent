@@ -140,6 +140,26 @@ body {
   color: #3158c9;
 }
 
+.app-nav {
+  margin: 22px 72px 0 0;
+  font-size: 0.92rem;
+}
+
+.app-nav a {
+  color: #4d5b73;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-nav a:hover,
+.app-nav a.active {
+  color: #3158c9;
+  background: #eef2ff;
+  border-bottom: 0;
+}
+
 @media (max-width: 768px) {
   :root {
     --sidebar-width: 290px;

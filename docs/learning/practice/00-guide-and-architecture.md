@@ -68,7 +68,7 @@ SuperAgent/
 
 如果把启动后的系统画成一张静态接线图，核心流向是这样的（点击图片可放大）：
 
-![SuperAgent 整体运行架构](./assets/00-architecture.svg)
+![SuperAgent 整体运行架构](../assets/00-architecture.svg)
 
 这里最核心的设计原则是**收敛**：不管消息是从终端打进来的、从飞书发过来的，还是定时任务半夜触发的，最终调用的都是同一套 `agentLoop()` 和 `ToolRegistry`。区别仅在于外围的记录（目前只有终端主交互接上了 Session 和 Trace）。
 
@@ -95,7 +95,7 @@ SuperAgent/
 
 当你在 `You:` 后面敲入一句普通的话（比如 `读取 package.json`）并回车，背后会经历以下流转（点击图片可放大）：
 
-![一条终端消息的完整生命周期](./assets/00-message-lifecycle.svg)
+![一条终端消息的完整生命周期](../assets/00-message-lifecycle.svg)
 
 新手很容易把两个循环搞混，一定要分清：
 - **`ask()`**：人与程序的**外部多轮对话循环**（你问一句，它忙完回你，再等你问下一句）。

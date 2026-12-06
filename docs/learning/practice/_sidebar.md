@@ -1,0 +1,17 @@
+- **实践篇 · SuperAgent 源码拆解**
+  - [实践篇导读与避坑指南](/practice/)
+  - [00 · 阅读指南与整体架构](/practice/00-guide-and-architecture.md)
+  - [01 · 模型调用与 Agent Loop](/practice/01-model-and-agent-loop.md)
+  - [02 · 工具系统](/practice/02-tool-system.md)
+  - [03 · 上下文工程](/practice/03-context-engineering.md)
+  - [04 · Memory 与 RAG](/practice/04-memory-and-rag.md)
+  - [05 · 扩展机制与消息通道](/practice/05-extension-and-channel.md)
+  - [06 · 安全、Cron 与 Multi-Agent](/practice/06-security-cron-multi-agent.md)
+  - [07 · 配置、启动与可观测性](/practice/07-runtime-and-observability.md)
+- **动手实验与参考**
+  - [08 · 18 组实践实验](/practice/08-hands-on-labs.md)
+  - [09 · 当前限制与演进路线](/practice/09-limitations-and-roadmap.md)
+  - [附录 · 命令、工具、Mock 口令与索引](/practice/appendix-reference.md)
+- **切换路线**
+  - [前往理论篇（底层原理） →](/theory/)
+  - [返回手册首页](/)

@@ -1,12 +1,14 @@
 # 03. 上下文工程：有限窗口里的精打细算
 
+> 配套理论：想先吃透 Context Rot、KV Cache 与 Prompt Cache 区别、Just-In-Time 按需加载心法，请看 [理论 02 · Context Engineering 核心心法](../theory/02-context-engineering.md)。
+
 很多人刚学 Agent 时觉得“只要模型支持 128k 甚至 1M 上下文，全往里塞就行”。实际一跑就会发现：塞得越多，延迟越高、账单越贵，而且模型越容易被几千行过时输出带偏注意力。这一章看 SuperAgent 怎么管住发给模型的每一段信息。
 
 ## 3.1 发给模型的上下文里到底有什么
 
 每次调用 `streamText()` 时，模型收到的绝不只是一句聊天记录，而是三大块拼出来的现场（点击图片可放大）：
 
-![每次调用 streamText 时的上下文窗口构成](./assets/03-context-anatomy.svg)
+![每次调用 streamText 时的上下文窗口构成](../assets/03-context-anatomy.svg)
 
 ## 3.2 `PromptBuilder`：像流水线一样拼 System Prompt
 

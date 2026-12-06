@@ -1,0 +1,9 @@
+- **理论篇 · AI Agent 底层原理**
+  - [理论篇导读](/theory/)
+  - [01 · 认知地图与大模型底层机制](/theory/01-llm-and-pillars.md)
+  - [02 · Context Engineering 核心心法](/theory/02-context-engineering.md)
+  - [03 · 知识检索、记忆与 Multi-Agent](/theory/03-knowledge-memory-multi-agent.md)
+  - [04 · Harness Engineering 与框架选型](/theory/04-harness-and-frameworks.md)
+- **切换路线**
+  - [前往实践篇（源码拆解） →](/practice/)
+  - [返回手册首页](/)

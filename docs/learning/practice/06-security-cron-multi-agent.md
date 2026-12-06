@@ -1,5 +1,7 @@
 # 06. 安全边界、定时任务与 Multi-Agent
 
+> 配套理论：想先理解为什么“拆 Sub-Agent 是为了拆上下文”以及什么是 Harness Engineering，可参考 [理论 03](../theory/03-knowledge-memory-multi-agent.md) 与 [理论 04](../theory/04-harness-and-frameworks.md)。
+
 一旦允许 Agent 写文件、执行 `bash`、半夜自己跑定时任务，出事的后果就不再只是“胡说八道”，而是真的把目录删了或者死循环烧钱。这一章看项目怎么用四层约束兜底，再看清楚 Cron 和子 Agent 是怎么把主循环复用到异步场景里的。
 
 ## 6.1 安全不是靠 Prompt 喊口号，而是四层卡口
@@ -8,7 +10,7 @@
 
 项目按执行阶段放了四层防护（`src/security/` + `src/tools/registry.ts`，点击图片可放大）：
 
-![Agent 四层纵深安全防御](./assets/06-security-layers.svg)
+![Agent 四层纵深安全防御](../assets/06-security-layers.svg)
 
 ### 第一层：角色权限（`src/security/roles.ts`）
 系统定义了三档角色：

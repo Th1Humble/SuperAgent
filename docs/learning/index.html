@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="从课程最小实现到完整源码，循序渐进学习 SuperAgent 的架构、Agent Loop、工具、上下文、RAG、记忆和实践。"
+      content="从底层原理到完整源码，循序渐进学习 AI Agent 的六大支柱、Agent Loop、工具系统、Context Engineering、RAG、记忆与实践。"
     />
     <meta name="theme-color" content="#f6f8fc" />
-    <title>SuperAgent 完整源码学习手册</title>
+    <title>SuperAgent 完整学习手册</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
       rel="stylesheet"
@@ -23,7 +23,8 @@
         name: 'SuperAgent 学习手册',
         repo: 'https://github.com/Th1Humble/SuperAgent',
         homepage: 'README.md',
-        loadSidebar: '_sidebar.md',
+        loadSidebar: true,
+        loadNavbar: true,
         subMaxLevel: 2,
         auto2top: true,
         relativePath: true,
@@ -31,8 +32,27 @@
         search: {
           depth: 4,
           noData: '没有找到相关内容',
-          paths: 'auto',
-          placeholder: '搜索学习手册',
+          paths: [
+            '/',
+            '/theory/',
+            '/theory/01-llm-and-pillars',
+            '/theory/02-context-engineering',
+            '/theory/03-knowledge-memory-multi-agent',
+            '/theory/04-harness-and-frameworks',
+            '/practice/',
+            '/practice/00-guide-and-architecture',
+            '/practice/01-model-and-agent-loop',
+            '/practice/02-tool-system',
+            '/practice/03-context-engineering',
+            '/practice/04-memory-and-rag',
+            '/practice/05-extension-and-channel',
+            '/practice/06-security-cron-multi-agent',
+            '/practice/07-runtime-and-observability',
+            '/practice/08-hands-on-labs',
+            '/practice/09-limitations-and-roadmap',
+            '/practice/appendix-reference',
+          ],
+          placeholder: '搜索理论篇与实践篇',
         },
         pagination: {
           previousText: '上一章',
